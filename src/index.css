@@ -1,0 +1,106 @@
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base font size */
+    font-size: 16px;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-bg text-primary antialiased selection:bg-gold selection:text-primary overflow-x-hidden font-bold;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply leading-tight font-bold;
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  /* Full width Container */
+  .container-custom {
+    @apply max-w-[1536px] mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Scaled down Section Padding */
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-gold text-primary font-black px-8 py-4 rounded-lg hover:bg-white hover:shadow-2xl transition-all duration-300 flex items-center justify-center text-sm uppercase tracking-widest shadow-lg shadow-gold/20;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-accent text-accent font-bold px-8 py-4 rounded-lg hover:bg-accent hover:text-white transition-all duration-300 flex items-center justify-center text-sm uppercase tracking-widest;
+  }
+
+  /* Glass Effects */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .glass-dark {
+    @apply bg-primary/80 backdrop-blur-md border border-white/10 shadow-2xl;
+  }
+
+  /* Card Hover */
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2;
+  }
+}
+
+/* Custom Utilities for Scaled UI */
+@layer utilities {
+  .text-shadow-premium {
+    text-shadow: 0 10px 20px rgba(61, 0, 102, 0.1);
+  }
+
+  .inner-shadow-subtle {
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .animate-scroll-left {
+    animation: scroll-left 40s linear infinite;
+  }
+
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 4s ease-in-out infinite;
+  }
+
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Reduce heading classes if needed, or rely on Tailwind's defaults updated by root font size */
+  .text-h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+  .text-h2 { @apply text-3xl md:text-4xl lg:text-5xl; }
+  .text-h3 { @apply text-2xl md:text-3xl; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-gold transition-colors;
+}
