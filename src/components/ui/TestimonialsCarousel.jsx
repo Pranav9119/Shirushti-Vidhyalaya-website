@@ -16,8 +16,8 @@ export const TestimonialsCarousel = ({ testimonials }) => {
   const prev = () => setCurrentIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <div className="relative max-w-6xl mx-auto py-12 px-4">
-      <div className="bg-primary rounded-[5rem] p-12 md:p-24 shadow-2xl relative overflow-hidden border-t-8 border-gold">
+    <div className="relative max-w-6xl mx-auto py-8 md:py-12 md:px-4">
+      <div className="bg-primary rounded-[2.5rem] md:rounded-[5rem] p-8 md:p-24 shadow-2xl relative overflow-hidden border-t-8 border-gold">
         
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-80 h-80 bg-accent rounded-full blur-[150px] opacity-20 -translate-y-1/2 translate-x-1/2"></div>
@@ -35,28 +35,28 @@ export const TestimonialsCarousel = ({ testimonials }) => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="text-center"
             >
-              <div className="flex justify-center space-x-2 mb-12">
+              <div className="flex justify-center space-x-2 mb-8 md:mb-12">
                 {[1, 2, 3, 4, 5].map(i => (
-                  <Star key={i} className="w-5 h-5 fill-gold text-gold animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />
+                  <Star key={i} className="w-4 h-4 md:w-5 md:h-5 fill-gold text-gold animate-pulse" style={{ animationDelay: `${i * 0.2}s` }} />
                 ))}
               </div>
               
-              <p className="text-2xl md:text-5xl font-display font-medium text-white italic mb-20 leading-tight lowercase tracking-tighter">
+              <p className="text-xl sm:text-2xl md:text-5xl font-display font-medium text-white italic mb-12 md:mb-20 leading-tight lowercase tracking-tighter">
                 "{testimonials[currentIndex].quote}"
               </p>
               
               <div className="flex flex-col items-center">
-                <div className="relative mb-10 group">
-                   <div className="w-24 h-24 rounded-[2rem] overflow-hidden border-4 border-white/10 shadow-2xl relative z-10 transition-transform duration-700 group-hover:rotate-12">
+                <div className="relative mb-8 md:mb-10 group">
+                   <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl md:rounded-[2rem] overflow-hidden border-4 border-white/10 shadow-2xl relative z-10 transition-transform duration-700 group-hover:rotate-12">
                       <img src={testimonials[currentIndex].photo || `https://i.pravatar.cc/300?u=${currentIndex}`} alt={testimonials[currentIndex].author} className="w-full h-full object-cover" />
                    </div>
-                   <div className="absolute inset-0 bg-gold rounded-[2rem] rotate-[-12deg] -z-0 scale-105 transition-transform duration-700 group-hover:rotate-0"></div>
+                   <div className="absolute inset-0 bg-gold rounded-2xl md:rounded-[2rem] rotate-[-12deg] -z-0 scale-105 transition-transform duration-700 group-hover:rotate-0"></div>
                 </div>
-                <h4 className="text-3xl font-display font-bold text-white lowercase tracking-tight italic flex items-center">
-                  <Sparkles className="w-4 h-4 mr-4 text-gold" />
+                <h4 className="text-2xl md:text-3xl font-display font-bold text-white lowercase tracking-tight italic flex items-center">
+                  <Sparkles className="w-4 h-4 mr-3 md:mr-4 text-gold" />
                   {testimonials[currentIndex].author}
                 </h4>
-                <span className="text-[10px] font-black text-gold/80 uppercase tracking-[0.3em] mt-3 leading-none">{testimonials[currentIndex].role}</span>
+                <span className="text-[10px] font-black text-gold/80 uppercase tracking-[0.2em] md:tracking-[0.3em] mt-3 leading-none">{testimonials[currentIndex].role}</span>
               </div>
             </motion.div>
           </AnimatePresence>

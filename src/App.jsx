@@ -14,12 +14,13 @@ import websiteData from './data/websiteData.json';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import LoadingSpinner from './components/common/LoadingSpinner';
-import WhatsAppButton from './components/common/WhatsAppButton';
+import ChatHub from './components/common/ChatHub';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { BackToTop } from './components/common/BackToTop';
 import CustomCursor from './components/common/CustomCursor';
 import FloatingApplyButton from './components/common/FloatingApplyButton';
 import { PageTransition } from './components/layout/PageTransition';
+import BottomNav from './components/layout/BottomNav';
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home'));
@@ -31,6 +32,7 @@ const StudentLife = lazy(() => import('./pages/StudentLife'));
 const Achievements = lazy(() => import('./pages/Results'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Scholarship = lazy(() => import('./pages/Scholarship'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Route Config
@@ -44,6 +46,7 @@ const routes = [
   { path: '/results', component: Achievements, name: 'Achievements' },
   { path: '/gallery', component: Gallery, name: 'Gallery' },
   { path: '/contact', component: Contact, name: 'Contact' },
+  { path: '/scholarship', component: Scholarship, name: 'Scholarship' },
 ];
 
 // Scroll to top on route change
@@ -72,7 +75,7 @@ function App() {
                 <ScrollToTop />
                 <Navbar />
                 
-                <main className="flex-grow overflow-hidden pt-36">
+                <main className="flex-grow overflow-hidden pt-24 md:pt-36">
                   <AnimatePresence mode="wait">
                     <Suspense fallback={<LoadingSpinner />}>
                       <Routes location={location} key={location.pathname}>
@@ -101,8 +104,11 @@ function App() {
                 </main>
                 
                 <BackToTop />
-                {location.pathname !== '/' && <FloatingApplyButton />}
-                <WhatsAppButton />
+                <div className="hidden xl:block">
+                  {location.pathname !== '/' && <FloatingApplyButton />}
+                </div>
+                <ChatHub />
+                <BottomNav />
                 <Footer />
               </div>
             </HelmetProvider>

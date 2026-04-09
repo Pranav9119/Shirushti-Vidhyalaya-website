@@ -14,7 +14,7 @@ const PhotoGalleryStrip = ({ images }) => {
             className="flex-shrink-0 w-[400px] h-[300px] mx-8 rounded-[3.5rem] overflow-hidden shadow-2xl transition-all duration-700 group border-[10px] border-white hover:border-gold cursor-pointer"
           >
             <img 
-              src={image.src || "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80"} 
+              src={image.src || "/images/campus/shirushti_3.jpeg"} 
               alt={image.alt || "School Life Hub"} 
               className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-[2000ms]"
             />

@@ -91,7 +91,7 @@ export const SplitHero = ({
               
               <div className="relative rounded-[2.5rem] lg:rounded-[4rem] overflow-hidden shadow-2xl border-8 border-white dark:border-gray-800 rotate-2 hover:rotate-0 transition-transform duration-700 ease-out group">
                 <img 
-                  src={image || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80'} 
+                  src={image || '/images/campus/shirushti_3.jpeg'} 
                   alt="Modern Campus" 
                   className="w-full aspect-[4/5] lg:aspect-[3/4] object-cover transition-transform duration-1000 group-hover:scale-110"
                 />

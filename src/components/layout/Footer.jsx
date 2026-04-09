@@ -41,7 +41,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-primary text-white pt-24 pb-12 border-t-[10px] border-gold relative overflow-hidden">
+    <footer className="bg-primary text-white pt-16 md:pt-24 pb-12 border-t-[6px] md:border-t-[10px] border-gold relative overflow-hidden">
       {/* Background Micro-Lustre Effect */}
       <div className="absolute inset-0 opacity-10 pointer-events-none" 
            style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
@@ -50,7 +50,7 @@ const Footer = () => {
         
 
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-12 md:mb-20">
           
           {/* Brand Area */}
           <div className="space-y-8">
@@ -129,27 +129,27 @@ const Footer = () => {
         </div>
 
         {/* Heritage & Badges Strip */}
-        <div className="py-12 border-t border-b border-white/10 mb-12 flex flex-wrap items-center justify-around gap-12 grayscale-[50%] opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
+        <div className="py-8 md:py-12 border-t border-b border-white/10 mb-8 md:mb-12 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 grayscale-[50%] opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-1000 place-items-center">
            <div className="flex items-center space-x-3 text-white font-display italic font-bold">
               <ShieldCheck className="w-8 h-8 text-gold" />
-              <span className="text-sm">Since 1997</span>
+              <span className="text-[12px] md:text-sm">Since 1997</span>
            </div>
            <div className="flex items-center space-x-3 text-white font-display italic font-bold">
               <Star className="w-8 h-8 text-gold" />
-              <span className="text-sm">100% Board Success</span>
+              <span className="text-[12px] md:text-sm">100% Board Success</span>
            </div>
            <div className="flex items-center space-x-3 text-white font-display italic font-bold">
               <GraduationCap className="w-8 h-8 text-gold" />
-              <span className="text-sm">STEM Excellence Hub</span>
+              <span className="text-[12px] md:text-sm">STEM Excellence Hub</span>
            </div>
         </div>
 
         {/* Legal Strip */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-[10px] font-black text-white/60 uppercase tracking-[0.4em]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-[9px] md:text-[10px] font-black text-white/60 uppercase tracking-[0.2em] md:tracking-[0.4em] text-center md:text-left">
            <p>© {currentYear} {websiteData.schoolInfo.name}. Site Architected by the School HUB.</p>
-           <div className="flex items-center space-x-8">
+           <div className="flex items-center space-x-6 md:space-x-8">
               <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-gold transition-colors block border-l border-white/10 pl-8">Terms of Service</a>
+              <a href="#" className="hover:text-gold transition-colors block border-l border-white/10 pl-6 md:pl-8">Terms of Service</a>
            </div>
         </div>
       </div>

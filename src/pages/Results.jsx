@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { 
   Trophy, 
   Star, 
@@ -19,10 +20,16 @@ import websiteData from '../data/websiteData.json';
 
 const Achievements = () => {
   const toppers = [
-    { name: 'Rohan Sharma', score: '98.6%', grade: 'Grade 12', img: 'https://i.pravatar.cc/300?u=1', stream: 'Science' },
-    { name: 'Ananya Iyer', score: '97.4%', grade: 'Grade 10', img: 'https://i.pravatar.cc/300?u=2', stream: 'Core' },
-    { name: 'Siddharth V', score: '96.8%', grade: 'Grade 12', img: 'https://i.pravatar.cc/300?u=3', stream: 'Commerce' }
+    { rank: 1, name: 'Rohan Sharma',   score: '98.6%', grade: 'Grade 12', stream: 'Science',  year: '2024' },
+    { rank: 2, name: 'Ananya Iyer',    score: '97.4%', grade: 'Grade 10', stream: 'Core',     year: '2024' },
+    { rank: 3, name: 'Siddharth V',   score: '96.8%', grade: 'Grade 12', stream: 'Commerce', year: '2024' },
+    { rank: 4, name: 'Meenakshi R',   score: '96.2%', grade: 'Grade 10', stream: 'Core',     year: '2024' },
+    { rank: 5, name: 'Arjun Prasad',  score: '95.9%', grade: 'Grade 12', stream: 'Science',  year: '2024' },
+    { rank: 6, name: 'Kavya S',       score: '95.5%', grade: 'Grade 12', stream: 'Commerce', year: '2024' },
   ];
+
+  const rankColors = ['bg-gold text-primary', 'bg-primary/80 text-white', 'bg-accent/80 text-white', 'bg-primary/20 text-primary', 'bg-primary/20 text-primary', 'bg-primary/20 text-primary'];
+  const rankLabels = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
 
   const trophies = [
     { title: 'Chess Zonal Distinction', year: '2014, 2017', provider: 'Pranavsai Kumar - 2nd & 3rd Prize', icon: <Target className="w-10 h-10" /> },
@@ -66,36 +73,87 @@ const Achievements = () => {
 
       {/* Board Toppers Section */}
       <section className="section-padding container-custom overflow-hidden">
-         <div className="text-center max-w-2xl mx-auto mb-24">
+         <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-gold text-[10px] font-black uppercase tracking-[0.3em] mb-4 block underline underline-offset-8">Sparkling Stars</span>
             <h2 className="text-4xl md:text-6xl font-display font-medium text-primary mb-8 italic">Academic Excellence</h2>
             <p className="text-primary/80 font-medium italic">Meet our brightest minds who conquered the board examinations with sheer brilliance.</p>
          </div>
 
-         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-            {toppers.map((topper, i) => (
+         {/* Top 3 — large highlight chips */}
+         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 max-w-4xl mx-auto">
+            {toppers.slice(0, 3).map((topper, i) => (
                <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="group relative"
+                  className="relative group"
                >
-                  <div className="relative aspect-[4/5] rounded-[4rem] overflow-hidden shadow-2xl border-[16px] border-white group-hover:border-gold transition-all duration-700">
-                     <img src={topper.img} alt={topper.name} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-125" />
-                     {/* Score Badge Overlay */}
-                     <div className="absolute bottom-10 inset-x-8 bg-primary p-8 rounded-[2.5rem] shadow-2xl text-center border border-white/5 backdrop-blur-md">
-                        <span className="text-6xl font-display font-bold text-gold italic leading-none">{topper.score}</span>
-                        <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-center text-[10px] font-black text-white/80 uppercase tracking-widest">
-                           <span>{topper.grade}</span>
-                           <span>{topper.stream} Stream</span>
-                        </div>
+                  <div className={`relative overflow-hidden rounded-3xl p-8 shadow-xl border-2 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl
+                    ${i === 0 ? 'bg-primary border-gold shadow-gold/20' : 'bg-white border-primary/10 hover:border-gold/40'}`}>
+
+                     {/* Rank Badge */}
+                     <div className={`absolute top-5 right-5 w-12 h-12 rounded-2xl flex items-center justify-center text-sm font-black shadow-lg ${rankColors[i]}`}>
+                        {rankLabels[i]}
+                     </div>
+
+                     {/* Score */}
+                     <div className={`text-5xl font-display font-black mb-4 leading-none ${i === 0 ? 'text-gold' : 'text-primary'}`}>
+                        {topper.score}
+                     </div>
+
+                     {/* Decorative line */}
+                     <div className={`h-px w-10 mb-5 ${i === 0 ? 'bg-gold/40' : 'bg-gold'}`} />
+
+                     {/* Name */}
+                     <h4 className={`text-xl font-display font-bold uppercase tracking-tight mb-4 ${i === 0 ? 'text-white' : 'text-primary'}`}>
+                        {topper.name}
+                     </h4>
+
+                     {/* Tags */}
+                     <div className="flex flex-wrap gap-2">
+                        <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border
+                          ${i === 0 ? 'bg-white/10 text-white/80 border-white/20' : 'bg-primary/5 text-primary/70 border-primary/10'}`}>
+                           {topper.grade}
+                        </span>
+                        <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border
+                          ${i === 0 ? 'bg-gold/20 text-gold border-gold/30' : 'bg-gold/10 text-primary/80 border-gold/20'}`}>
+                           {topper.stream}
+                        </span>
+                     </div>
+
+                     {/* Ping dot */}
+                     <div className={`absolute bottom-5 right-5 w-2 h-2 rounded-full ${i === 0 ? 'bg-gold' : 'bg-primary/20 group-hover:bg-gold'} transition-colors`}>
+                        {i === 0 && <span className="absolute inset-0 rounded-full bg-gold animate-ping opacity-75" />}
                      </div>
                   </div>
-                  <div className="mt-8 text-center px-4">
-                     <h4 className="text-2xl font-display font-bold text-primary italic lowercase tracking-tighter transition-colors group-hover:text-accent">{topper.name}</h4>
-                     <p className="text-[10px] font-black text-primary/70 uppercase tracking-widest mt-2">{topper.year || "Class of 2024"}</p>
+               </motion.div>
+            ))}
+         </div>
+
+         {/* Rank 4-6 — compact horizontal chips */}
+         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            {toppers.slice(3).map((topper, i) => (
+               <motion.div
+                  key={i + 3}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (i + 3) * 0.08 }}
+                  className="flex items-center space-x-4 bg-white border border-primary/5 hover:border-gold/30 rounded-2xl p-5 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group"
+               >
+                  {/* Rank badge */}
+                  <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-[11px] font-black shadow-sm ${rankColors[i + 3]}`}>
+                     {rankLabels[i + 3]}
+                  </div>
+                  <div className="min-w-0">
+                     <p className="text-sm font-black text-primary uppercase tracking-tight truncate group-hover:text-accent transition-colors">{topper.name}</p>
+                     <div className="flex items-center space-x-2 mt-1">
+                        <span className="text-gold font-black text-xs">{topper.score}</span>
+                        <span className="text-primary/30 text-xs">•</span>
+                        <span className="text-primary/50 text-[9px] font-bold uppercase tracking-wider">{topper.stream}</span>
+                     </div>
                   </div>
                </motion.div>
             ))}
@@ -225,7 +283,7 @@ const Achievements = () => {
             <Sparkles className="w-12 h-12 text-gold mx-auto mb-8" />
             <h2 className="text-4xl md:text-6xl font-display font-medium text-white mb-10 uppercase tracking-tighter">Ready to be our next <span className="text-gold italic underline decoration-white/10">Top Scorer?</span></h2>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 relative z-10">
-               <button className="btn-primary py-5 px-12 rounded-xl text-[10px] uppercase tracking-widest shadow-2xl shadow-gold/30">Connect With Admissions</button>
+               <Link to="/admissions" className="btn-primary py-5 px-12 rounded-xl text-[10px] uppercase tracking-widest shadow-2xl shadow-gold/30">Connect With Admissions</Link>
                <button className="text-white font-black text-[9px] uppercase tracking-widest border-b-2 border-gold/40 pb-2 hover:text-gold transition-all">Explore Career HUB</button>
             </div>
             <div className="absolute top-0 right-0 w-80 h-80 bg-accent rounded-full blur-[150px] opacity-10 -translate-y-1/2 translate-x-1/2"></div>

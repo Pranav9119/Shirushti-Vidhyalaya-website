@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
-import { Users, Trophy, Sparkles, ChevronRight, Star, BookOpen, Rocket, Palette, Compass, Microscope, Quote, GraduationCap, Target } from 'lucide-react';
+import { Users, Trophy, Sparkles, ChevronRight, Star, BookOpen, Rocket, Palette, Compass, Microscope, Quote, GraduationCap, Target, ArrowRight } from 'lucide-react';
 import Hero from '../components/ui/Hero';
 import AnimatedCounter from '../components/ui/AnimatedCounter';
 import { TestimonialsCarousel } from '../components/ui/TestimonialsCarousel';
@@ -21,10 +21,10 @@ const Home = () => {
   ];
 
   const stats = [
-    { value: 600, label: "Students Enrolled", suffix: "+" },
-    { value: 50, label: "Expert Teachers", suffix: "+" },
-    { value: 29, label: "Years Excellence", suffix: "+" },
-    { value: 100, label: "Board Pass Rate", suffix: "%" },
+    { value: 600, label: t('home.stats.enrolled'), suffix: "+" },
+    { value: 50, label: t('home.stats.teachers'), suffix: "+" },
+    { value: 29, label: t('home.stats.years'), suffix: "+" },
+    { value: 100, label: t('home.stats.passRate'), suffix: "%" },
   ];
 
   return (
@@ -35,14 +35,14 @@ const Home = () => {
         schoolName={websiteData.schoolInfo.name.replace(' Matric Higher Secondary School', '')}
         tagline={t('hero.tagline')}
         ctaText={t('hero.cta')}
-        image="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1920&q=80"
+        image="/images/campus/shirushti_3.jpeg"
       />
 
       {/* Stats Strip - More compact margin */}
-      <section className="-mt-12 relative z-20 container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <section className="-mt-8 md:-mt-12 relative z-20 container-custom">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           {stats.map((stat, i) => (
-            <AnimatedCounter key={i} {...stat} />
+            <AnimatedCounter key={i} {...stat} index={i} />
           ))}
         </div>
       </section>
@@ -56,15 +56,15 @@ const Home = () => {
             className="inline-flex items-center space-x-2 bg-primary/5 px-4 py-1.5 rounded-full mb-6 animate-pulse-glow"
           >
             <Sparkles className="w-3 h-3 text-gold animate-bounce-slow" />
-            <span className="text-primary text-[8px] font-black uppercase tracking-[0.2em]">The {websiteData.schoolInfo.name.split(' ')[0]} Edge</span>
+            <span className="text-primary text-[8px] font-black uppercase tracking-[0.2em]">{t('home.highlightsHeader.badge')}</span>
           </motion.div>
-          <h2 className="text-3xl md:text-4xl font-display font-medium text-primary mb-6 leading-tight uppercase tracking-tight">
-            Nurturing Curiosity & <span className="text-accent italic underline decoration-gold/30 underline-offset-4">Excellence</span>
+          <h2 className="text-3xl md:text-4xl font-display font-medium text-primary mb-4 md:mb-6 leading-tight uppercase tracking-tight">
+            {t('home.highlightsHeader.title1')} <span className="text-accent italic underline decoration-gold/30 underline-offset-4">{t('home.highlightsHeader.title2')}</span>
           </h2>
-          <p className="text-sm md:text-base text-primary/80 font-medium italic">Our pillars of foundational learning designed for holistic growth.</p>
+          <p className="text-sm md:text-base text-primary/80 font-medium italic px-4 md:px-0">{t('home.highlightsHeader.desc')}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar space-x-6 pb-8 md:grid md:grid-cols-2 lg:grid-cols-4 md:space-x-0 md:pb-0 md:gap-6 -mx-6 px-6 md:mx-0 md:px-0">
           {highlights.map((item, i) => (
             <motion.div 
                key={i}
@@ -72,7 +72,7 @@ const Home = () => {
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ delay: i * 0.1 }}
-               className="bg-white p-8 rounded-3xl card-hover shadow-xl shadow-primary/5 group"
+               className="min-w-[85vw] sm:min-w-[400px] md:min-w-0 snap-center bg-white p-8 rounded-3xl card-hover shadow-xl shadow-primary/5 group"
             >
                <div className="w-12 h-12 rounded-xl bg-bg flex items-center justify-center mb-6 group-hover:bg-gold group-hover:rotate-6 transition-all duration-500 text-primary">
                   {item.icon}
@@ -84,22 +84,59 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Scholarship Hub Promo Banner */}
+      <section className="pb-16 md:pb-24 container-custom">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="bg-primary p-8 md:p-16 rounded-[2.5rem] md:rounded-[4rem] relative overflow-hidden group border-t-8 border-gold shadow-2xl"
+        >
+          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none"></div>
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="lg:w-2/3 text-center lg:text-left">
+              <div className="inline-flex items-center space-x-2 bg-gold/20 px-4 py-1.5 rounded-full mb-6">
+                <Star className="w-3 h-3 text-gold animate-spin-slow" />
+                <span className="text-gold text-[10px] font-black uppercase tracking-widest">{t('home.scholarship.badge')}</span>
+              </div>
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 uppercase tracking-tighter">
+                {t('home.scholarship.title1')} <span className="text-gold italic">{t('home.scholarship.title2')}</span>
+              </h2>
+              <p className="text-lg text-white/80 font-medium italic mb-8 max-w-xl">
+                 {t('home.scholarship.desc')}
+              </p>
+              <Link to="/scholarship" className="btn-primary py-4 px-10 rounded-xl text-xs font-black uppercase tracking-[0.2em] shadow-2xl shadow-gold/20 inline-flex items-center group/btn">
+                {t('home.scholarship.btn')} <ArrowRight className="ml-3 w-4 h-4 group-hover/btn:translate-x-2 transition-transform" />
+              </Link>
+            </div>
+            
+            <div className="lg:w-1/3 flex justify-center">
+              <div className="w-48 h-48 md:w-64 md:h-64 rounded-[3rem] bg-white/5 border-4 border-white/10 flex items-center justify-center rotate-6 group-hover:rotate-0 transition-transform duration-700">
+                <GraduationCap className="w-24 h-24 md:w-32 md:h-32 text-gold animate-bounce-slow" />
+              </div>
+            </div>
+          </div>
+          {/* Decorative shapes */}
+          <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-accent rounded-full blur-[100px] opacity-20"></div>
+        </motion.div>
+      </section>
+
 
 
       {/* Academic Wings Showcase */}
       <section className="section-padding bg-bg relative overflow-hidden">
          <div className="container-custom">
             <div className="text-center max-w-2xl mx-auto mb-20">
-               <span className="text-gold text-[9px] font-black uppercase tracking-[0.2em] mb-4 block underline underline-offset-4 decoration-primary/10">Curriculum Pathways</span>
-               <h2 className="text-3xl md:text-5xl font-display font-medium text-primary mb-6 uppercase tracking-tight">Academic <span className="text-accent italic underline decoration-gold/30">Wings</span></h2>
-               <p className="text-sm text-primary/70 font-medium italic">Tailored educational approaches for every stage of development.</p>
+               <span className="text-gold text-[9px] font-black uppercase tracking-[0.2em] mb-4 block underline underline-offset-4 decoration-primary/10">{t('home.wingsHeader.badge')}</span>
+               <h2 className="text-3xl md:text-5xl font-display font-medium text-primary mb-6 uppercase tracking-tight">{t('home.wingsHeader.title1')} <span className="text-accent italic underline decoration-gold/30">{t('home.wingsHeader.title2')}</span></h2>
+               <p className="text-sm text-primary/70 font-medium italic">{t('home.wingsHeader.desc')}</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar space-x-6 pb-8 md:grid md:grid-cols-3 md:space-x-0 md:pb-0 md:gap-8 -mx-6 px-6 md:mx-0 md:px-0">
                {[
-                  { name: 'Early Years', icon: <Compass className="w-10 h-10" />, desc: 'Play-based foundational learning focusing on curiosity and basic cognitive skills.', age: 'Kindergarten', color: 'bg-primary' },
-                  { name: 'Middle School', icon: <BookOpen className="w-10 h-10" />, desc: 'Structured curriculum building core competencies in science, arts, and languages.', age: 'Grades 1-8', color: 'bg-accent' },
-                  { name: 'Higher Sec.', icon: <Microscope className="w-10 h-10" />, desc: 'Advanced board-preparation with integrated STEM and tech focus.', age: 'Grades 9-12', color: 'bg-primary' }
+                  { name: t('home.wings.early.name'), icon: <Compass className="w-10 h-10" />, desc: t('home.wings.early.desc'), age: 'LKG - UKG', color: 'bg-primary' },
+                  { name: t('home.wings.middle.name'), icon: <BookOpen className="w-10 h-10" />, desc: t('home.wings.middle.desc'), age: '1-8', color: 'bg-accent' },
+                  { name: t('home.wings.higher.name'), icon: <Microscope className="w-10 h-10" />, desc: t('home.wings.higher.desc'), age: '9-12', color: 'bg-primary' }
                ].map((wing, i) => (
                   <motion.div 
                      key={i}
@@ -107,7 +144,7 @@ const Home = () => {
                      whileInView={{ opacity: 1, y: 0 }}
                      viewport={{ once: true }}
                      transition={{ delay: i * 0.2 }}
-                     className="group relative h-96 rounded-[2.5rem] overflow-hidden"
+                     className="min-w-[90vw] md:min-w-0 snap-center group relative h-80 md:h-96 rounded-[2rem] md:rounded-[2.5rem] overflow-hidden"
                   >
                      <div className={`absolute inset-0 ${wing.color} transition-colors duration-700`}></div>
                      {/* Glassmorphism content overlay */}
@@ -132,16 +169,77 @@ const Home = () => {
          </div>
       </section>
 
+      {/* Divine Inspiration Section - Bridge between Academics and Leadership */}
+      <section className="relative py-24 md:py-48 overflow-hidden border-y-4 md:border-y-8 border-gold">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/images/campus/god_2.jpg" 
+            alt="Divine Inspiration" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-primary/60 backdrop-blur-[1px]"></div>
+          {/* Subtle gradient to blend with sections */}
+          <div className="absolute inset-0 bg-gradient-to-b from-bg/90 via-transparent to-primary"></div>
+        </div>
+ 
+        <div className="container-custom relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <motion.div 
+               animate={{ rotate: [0, 10, -10, 0] }}
+               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+               className="inline-block mb-6 md:mb-10"
+            >
+               <Sparkles className="w-10 h-10 md:w-12 md:h-12 text-gold" />
+            </motion.div>
+             <h2 className="text-3xl md:text-6xl font-display font-medium text-white mb-6 md:mb-10 italic leading-tight uppercase tracking-tighter">
+               {t('home.spiritual.quote').split(' ').slice(0, 2).join(' ')} <span className="text-gold underline decoration-white/10 underline-offset-8">{t('home.spiritual.quote').split(' ').slice(2).join(' ')}</span>
+             </h2>
+             <div className="flex items-center justify-center space-x-4 mb-6 md:mb-10">
+                <div className="h-[1px] w-12 bg-white/20"></div>
+                <span className="text-gold text-[9px] font-black uppercase tracking-[0.4em]">{t('home.spiritual.badge')}</span>
+                <div className="h-[1px] w-12 bg-white/20"></div>
+             </div>
+             <p className="text-base md:text-xl text-white/80 font-medium italic leading-relaxed max-w-xl mx-auto font-serif px-4 md:px-0">
+               {t('home.spiritual.desc')}
+             </p>
+          </motion.div>
+        </div>
+        
+        {/* Floating Petals Effect (Simplified) */}
+        <div className="absolute bottom-10 right-10 w-32 h-32 bg-gold/10 rounded-full blur-2xl animate-pulse"></div>
+        <div className="absolute top-10 left-10 w-24 h-24 bg-accent/20 rounded-full blur-2xl animate-pulse delay-700"></div>
+      </section>
+
       {/* Visionary Leadership Hub - Scaled down */}
-      <section className="section-padding bg-primary overflow-hidden relative border-y-8 border-gold">
-         <div className="absolute inset-0 opacity-10 pointer-events-none">
+      <section className="section-padding bg-primary overflow-hidden relative border-y-4 md:border-y-8 border-gold">
+         <div className="absolute inset-0 opacity-[0.03] md:opacity-[0.05] pointer-events-none flex items-center justify-center overflow-hidden">
+            {/* School Logo Watermark */}
+            <motion.img 
+               src="/logo.png" 
+               alt="School Watermark" 
+               className="w-[600px] h-[600px] md:w-[900px] md:h-[900px] object-contain grayscale brightness-0 invert"
+               animate={{ 
+                  rotate: 360,
+               }}
+               transition={{ 
+                  duration: 60, 
+                  repeat: Infinity, 
+                  ease: "linear"
+               }}
+            />
+            {/* Decorative blobs */}
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent rounded-full blur-[100px] animate-blob"></div>
             <div className="absolute bottom-[-100px] left-[-100px] w-[500px] h-[500px] bg-gold rounded-full blur-[120px] animate-blob" style={{ animationDelay: '2s' }}></div>
          </div>
          <div className="container-custom relative z-10">
             <div className="text-center max-w-2xl mx-auto mb-20">
-               <span className="text-gold text-[9px] font-black uppercase tracking-[0.2em] mb-4 block underline underline-offset-4 decoration-white/10">Visionary Hub Leadership</span>
-               <h2 className="text-3xl md:text-5xl font-display font-medium text-white mb-6 uppercase tracking-tight italic">Guiding Minds, <span className="text-gold">Building Futures Hub</span></h2>
+               <span className="text-gold text-[9px] font-black uppercase tracking-[0.2em] mb-4 block underline underline-offset-4 decoration-white/10">{t('home.leadership.badge')}</span>
+               <h2 className="text-3xl md:text-5xl font-display font-medium text-white mb-6 uppercase tracking-tight italic">{t('home.leadership.title1')} <span className="text-gold">{t('home.leadership.title2')}</span></h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-4xl mx-auto">
@@ -157,15 +255,15 @@ const Home = () => {
                      transition={{ delay: index * 0.2 }}
                      className="flex flex-col items-center group relative"
                   >
-                     <div className="relative mb-10 w-full flex justify-center">
-                        <div className="aspect-[4/5] w-[260px] rounded-[3.5rem] overflow-hidden shadow-2xl relative z-10 border-[12px] border-white/5 transition-all duration-700 group-hover:border-gold/40 group-hover:scale-105 bg-white/5 flex items-center justify-center">
+                     <div className="relative mb-6 md:mb-10 w-full flex justify-center">
+                        <div className="aspect-[4/5] w-[220px] md:w-[260px] rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl relative z-10 border-[8px] md:border-[12px] border-white/5 transition-all duration-700 group-hover:border-gold/40 group-hover:scale-105 bg-white/5 flex items-center justify-center">
                            <div className="text-gold/20 group-hover:text-gold/60 transition-all duration-700 group-hover:scale-110">
                               {leader.icon}
                            </div>
                         </div>
                         {/* Decorative Icon Badge */}
-                        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-gold p-5 rounded-2xl shadow-2xl z-20 group-hover:rotate-[15deg] transition-all duration-500 border-4 border-primary">
-                           <div className="text-primary"><Star className="w-5 h-5" /></div>
+                        <div className="absolute -bottom-4 md:-bottom-6 left-1/2 -translate-x-1/2 bg-gold p-3 md:p-5 rounded-xl md:rounded-2xl shadow-2xl z-20 group-hover:rotate-[15deg] transition-all duration-500 border-2 md:border-4 border-primary">
+                           <div className="text-primary"><Star className="w-4 h-4 md:w-5 h-5" /></div>
                         </div>
                      </div>
                      <div className="text-center mt-4">
@@ -187,22 +285,6 @@ const Home = () => {
          </div>
       </section>
 
-      {/* Events Preview - Compact */}
-      <section className="section-padding container-custom overflow-hidden">
-        <div className="flex flex-col sm:flex-row items-end justify-between mb-16 gap-6">
-           <div className="max-w-xl">
-              <span className="text-gold text-[9px] font-black uppercase tracking-[0.2em] mb-3 block underline underline-offset-8">Calendar HUB</span>
-              <h2 className="text-3xl md:text-4xl font-display font-medium text-primary leading-tight uppercase tracking-tight">Happening <span className="text-accent italic underline decoration-gold/30">Very Soon</span></h2>
-           </div>
-           <Link to="/contact" className="text-primary font-black uppercase text-[10px] tracking-widest border-b border-gold/40 pb-1 hover:text-accent transition-colors">FULL SCHEDULE</Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {websiteData.upcomingEvents.slice(0, 3).map((event, i) => (
-             <EventCard key={event.id} {...event} index={i} />
-          ))}
-        </div>
-      </section>
 
       {/* Gallery Strip - Reduced padding */}
       <div className="pb-16 bg-bg overflow-hidden relative">

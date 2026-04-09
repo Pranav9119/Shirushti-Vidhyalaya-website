@@ -10,20 +10,20 @@
       "name": "T R Ponnusamy",
       "role": "Correspondent",
       "message": "Our commitment is to provide a world-class educational hub that empowers students to become innovative leaders. We focus on architecting a future where academic rigor and character building go hand in hand.",
-      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+      "photo": ""
     },
     "secretary": {
       "name": "Rajeshwari Ponnusamy",
       "role": "Secretary",
       "message": "We believe in nurturing every child's unique potential through a holistic learning approach. Our mission is to create a supportive environment where excellence becomes a habit and values define the foundation of a great global leader.",
-      "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+      "photo": ""
     },
     "principal": {
       "name": "Dr. R. Anitha",
       "role": "Principal",
       "qualification": "PhD in Education, M.Sc, B.Ed",
       "message": "Welcome to Shirushti Vidhyalaya Matric Higher Secondary School. We believe that every child is unique and has the potential to excel. Our mission is to provide a nurturing environment that fosters academic excellence, character building, and life-long learning. We are dedicated to equipping our students with the skills and values they need to thrive in a globalized world.",
-      "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+      "photo": ""
     }
   },
   "stats": [
@@ -57,17 +57,18 @@
   ],
 
   "gallery": [
+    { "src": "/images/campus/shirushti_1.png", "alt": "Shirushti Vidhyalaya Campus", "category": "Campus" },
+    { "src": "/images/campus/shirushti_3.jpeg", "alt": "Shirushti Vidhyalaya Modern Campus Hub", "category": "Campus" },
     { "src": "/images/campus/ach_2.jpeg", "alt": "ABHIJITH M - Special Glory from Education Minister", "category": "Academic" },
     { "src": "/images/campus/ach_1.jpeg", "alt": "MAHALAKSHMI.M - National QWAN-ki-do Champion", "category": "Events" },
-    { "src": "/images/campus/Shirushti_2 (2).jpeg", "alt": "Shirushti Vidhyalaya Main Campus Building", "category": "Campus" },
+    { "src": "/images/campus/shirushti_3.jpeg", "alt": "Shirushti Vidhyalaya Main Campus Building", "category": "Campus" },
     { "src": "/images/campus/lkg_1.jpeg", "alt": "LKG Classroom and Learning Area", "category": "Academics" },
     { "src": "/images/campus/sports_1.jpeg", "alt": "Sports and Athletic Activities", "category": "Sports" },
     { "src": "/images/campus/yoga_1.jpeg", "alt": "Yoga and Wellness Session", "category": "Campus" },
-    { "src": "/images/events/annual_day_2023.png", "alt": "Annual Day Celebration 2023", "category": "Events" },
-    { "src": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80", "alt": "Modern Library", "category": "Campus" },
-    { "src": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80", "alt": "Science Lab", "category": "Academics" },
-    { "src": "https://images.unsplash.com/photo-1511629091441-ee46146481b6?auto=format&fit=crop&w=800&q=80", "alt": "Art Workshop", "category": "Academics" },
-    { "src": "https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=800&q=80", "alt": "Computer Lab", "category": "Campus" }
+    { "src": "/images/campus/shirushti_3.jpeg", "alt": "Modern Library", "category": "Campus" },
+    { "src": "/images/campus/lkg_1.jpeg", "alt": "Science Lab", "category": "Academics" },
+    { "src": "/images/campus/ach_1.jpeg", "alt": "Art Workshop", "category": "Academics" },
+    { "src": "/images/campus/shirushti_3.jpeg", "alt": "Computer Lab", "category": "Campus" }
   ],
 
   "academics": {

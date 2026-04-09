@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, GraduationCap, Bell, Globe, Sparkles, BookOpen, Target, Rocket } from 'lucide-react';
+import { Menu, X, ChevronDown, GraduationCap, Bell, Globe, Sparkles, BookOpen, Target, Rocket, Phone, Mail, Camera, Share2, Home as HomeIcon, Info, Image as ImageIcon, MessageSquare, Award, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import websiteData from '../../data/websiteData.json';
@@ -10,6 +10,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -23,9 +24,13 @@ const Navbar = () => {
   useEffect(() => {
     setIsOpen(false);
     setActiveDropdown(null);
+    setMobileDropdownOpen(null);
   }, [location]);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const toggleMenu = () => {
+    if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(40);
+    setIsOpen(!isOpen);
+  };
 
   const academicsLinks = [
     { name: 'LKG – UKG', path: '/academics?level=lkg-ukg', icon: <Sparkles className="w-4 h-4" />, desc: 'Foundational Years' },
@@ -38,18 +43,18 @@ const Navbar = () => {
   const announcements = websiteData.announcements || ["Admissions Open for 2026-27 | Register Now", "Board Exam Success - 100% Pass Percentage!"];
 
   const navLinks = [
-    { name: t('nav.home'), path: '/' },
-    { name: t('nav.about'), path: '/about' },
-    { name: t('nav.academics'), path: '/academics', dropdown: academicsLinks },
-    { name: t('nav.admissions'), path: '/admissions' },
-    { name: t('nav.studentLife'), path: '/student-life' },
-    { name: t('nav.achievements'), path: '/results' },
-    { name: t('nav.gallery'), path: '/gallery' },
-    { name: t('nav.contact'), path: '/contact' },
+    { name: t('nav.home'), path: '/', icon: <HomeIcon className="w-4 h-4" /> },
+    { name: t('nav.about'), path: '/about', icon: <Info className="w-4 h-4" /> },
+    { name: t('nav.academics'), path: '/academics', dropdown: academicsLinks, icon: <GraduationCap className="w-4 h-4" /> },
+    { name: t('nav.admissions'), path: '/admissions', icon: <Users className="w-4 h-4" /> },
+    { name: t('nav.studentLife'), path: '/student-life', icon: <Target className="w-4 h-4" /> },
+    { name: t('nav.achievements'), path: '/results', icon: <Award className="w-4 h-4" /> },
+    { name: t('nav.gallery'), path: '/gallery', icon: <ImageIcon className="w-4 h-4" /> },
+    { name: t('nav.contact'), path: '/contact', icon: <MessageSquare className="w-4 h-4" /> },
   ];
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-[1000] transition-all duration-500`}>
+    <header className={`fixed top-0 inset-x-0 z-[1200] transition-all duration-500`}>
       {/* Absolute background shield - Blocks content overlap with dynamic blur */}
       <div 
         className={`absolute inset-0 bg-bg transition-opacity duration-700 ${
@@ -86,10 +91,10 @@ const Navbar = () => {
 
       {/* Main Navbar - Floating Pill Shape */}
       <nav 
-        className={`transition-all duration-700 mx-auto mt-4 rounded-2xl border border-white/10 shadow-2xl relative z-30 ${
+        className={`transition-all duration-700 mx-auto mt-2 md:mt-4 rounded-xl md:rounded-2xl border border-white/10 shadow-2xl relative z-30 ${
           isScrolled 
-            ? 'py-3 w-[96%] max-w-[1400px] bg-primary shadow-primary/40' 
-            : 'py-4 w-[94%] max-w-[1500px] bg-primary/95 backdrop-blur-xl'
+            ? 'py-2 md:py-3 w-[95%] md:w-[96%] max-w-[1400px] bg-primary shadow-primary/40' 
+            : 'py-3 md:py-4 w-[92%] md:w-[94%] max-w-[1500px] bg-primary/95 backdrop-blur-xl'
         }`}
       >
         <div className="mx-auto px-8 lg:px-12">
@@ -184,44 +189,138 @@ const Navbar = () => {
             </div>
 
             {/* Mobile Toggle */}
-            <div className="xl:hidden flex items-center">
+            <div className="xl:hidden flex items-center ml-4">
               <button
                 onClick={toggleMenu}
-                className="p-1.5 rounded-lg text-white/70 hover:text-gold transition-colors"
+                className={`p-2 rounded-xl transition-all duration-300 w-10 h-10 flex justify-center items-center relative overflow-hidden group border ${
+                  isOpen 
+                    ? 'bg-gold/20 text-gold border-gold/30 shadow-[0_0_15px_rgba(212,175,55,0.2)]' 
+                    : 'bg-white/5 text-white border-white/10 hover:border-gold/50 hover:text-gold hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:bg-white/10'
+                }`}
                 aria-label="Toggle menu"
               >
-                {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5 group-hover:scale-110 transition-transform" />}
               </button>
             </div>
           </div>
         </div>
+      </nav>
 
-        {/* Mobile Sidebar - Scaled down */}
-        <AnimatePresence>
+      {/* Mobile Sidebar - Moved outside nav to fix CSS transform/backdrop-filter containing block issues */}
+      <AnimatePresence>
           {isOpen && (
             <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={toggleMenu}
+              className="fixed inset-0 bg-bg/90 backdrop-blur-md z-[1001] xl:hidden"
+            />
+          )}
+          {isOpen && (
+            <motion.div
+              key="drawer"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 w-[260px] bg-primary z-[110] shadow-2xl p-8 flex flex-col pt-24"
+              drag="x"
+              dragConstraints={{ left: 0, right: 300 }}
+              dragElastic={0.05}
+              onDragEnd={(e, { offset, velocity }) => {
+                if (offset.x > 80 || velocity.x > 300) {
+                  setIsOpen(false);
+                }
+              }}
+              className="fixed inset-y-0 right-0 w-[300px] sm:w-[350px] bg-primary z-[1002] shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col xl:hidden border-l-4 border-gold"
             >
-              <div className="flex flex-col space-y-4">
-                 {navLinks.map((route) => (
-                    <div key={route.path}>
-                       {route.dropdown ? (
-                          <div className="flex flex-col space-y-2">
-                             <div className="text-gold text-[9px] font-black uppercase tracking-[0.2em] mb-1">{route.name}</div>
-                             {route.dropdown.map(d => (
-                                <Link key={d.path} to={d.path} className="text-white/60 text-xs font-bold uppercase tracking-widest pl-4 pb-1 hover:text-gold">{d.name}</Link>
-                             ))}
-                          </div>
-                       ) : (
-                          <Link to={route.path} className="text-white/70 text-sm font-black uppercase tracking-widest hover:text-gold border-b border-white/5 pb-2 block">{route.name}</Link>
-                       )}
-                    </div>
-                 ))}
-                  <Link to="/admissions" onClick={toggleMenu} className="btn-primary mt-6 !py-4 font-black w-full text-center">
+                <div className="flex items-center justify-between p-6 border-b border-white/10 relative overflow-hidden">
+                   <div className="absolute inset-0 bg-white/5"></div>
+                   <div className="flex items-center space-x-3 relative z-10">
+                      <div className="bg-white p-1.5 rounded-xl w-10 h-10 flex items-center justify-center shadow-lg border border-gold/20">
+                         <img src="/logo.png" alt="Shirushti" className="w-8 h-8 object-contain" />
+                      </div>
+                      <span className="font-display font-black text-sm text-white tracking-widest uppercase shadow-black drop-shadow-md">Shirushti Hub</span>
+                   </div>
+                   <button 
+                     onClick={toggleMenu}
+                     className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 border border-white/20 text-white hover:text-primary hover:bg-gold hover:border-gold shadow-xl transition-all relative z-10"
+                     aria-label="Close menu"
+                   >
+                     <X className="w-6 h-6" />
+                   </button>
+                </div>
+
+                {/* Drawer Content Area */}
+                <div className="flex-1 overflow-y-auto p-6 flex flex-col bg-bg/20">
+                   <motion.div 
+                      className="flex flex-col space-y-4"
+                      initial="hidden"
+                      animate="visible"
+                      variants={{
+                        hidden: { opacity: 0 },
+                        visible: {
+                          opacity: 1,
+                          transition: { staggerChildren: 0.1 }
+                        }
+                      }}
+                   >
+                     {navLinks.map((route) => {
+                         const isActive = location.pathname === route.path || (route.path !== '/' && location.pathname.startsWith(route.path));
+                         
+                         return (
+                          <motion.div 
+                            key={route.path}
+                            variants={{
+                              hidden: { opacity: 0, x: 20 },
+                              visible: { opacity: 1, x: 0 }
+                            }}
+                          >
+                        {route.dropdown ? (
+                           <div className="flex flex-col">
+                              <div 
+                                className={`flex items-center justify-between text-sm font-black uppercase tracking-widest border-b border-white/5 pb-2 cursor-pointer transition-colors ${isActive ? 'text-gold' : 'text-white/70 hover:text-gold'}`}
+                                onClick={() => setMobileDropdownOpen(mobileDropdownOpen === route.path ? null : route.path)}
+                              >
+                                <div className="flex items-center space-x-3">
+                                   <div className={`p-1.5 rounded-lg ${isActive ? 'bg-gold/20 text-gold' : 'bg-white/5 text-white/50'}`}>
+                                     {route.icon}
+                                   </div>
+                                   <span>{route.name}</span>
+                                </div>
+                                <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${mobileDropdownOpen === route.path ? 'rotate-180 text-gold' : ''}`} />
+                              </div>
+                              <AnimatePresence>
+                                {mobileDropdownOpen === route.path && (
+                                  <motion.div 
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: 'auto', opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    className="overflow-hidden flex flex-col space-y-3 pt-3 pl-10"
+                                  >
+                                    {route.dropdown.map(d => (
+                                       <Link key={d.path} to={d.path} onClick={toggleMenu} className="text-white/60 text-xs font-bold uppercase tracking-widest pl-4 pb-1 border-l-2 border-white/10 hover:text-gold hover:border-gold ml-2 transition-all">{d.name}</Link>
+                                    ))}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                           </div>
+                        ) : (
+                            <Link to={route.path} onClick={toggleMenu} className={`flex items-center text-sm font-black uppercase tracking-widest border-b border-white/5 pb-2 block transition-colors ${isActive ? 'text-gold' : 'text-white/70 hover:text-gold'}`}>
+                              <div className="flex items-center w-full">
+                                <div className={`p-1.5 rounded-lg mr-3 ${isActive ? 'bg-gold/20 text-gold shadow-[0_0_10px_rgba(212,175,55,0.2)]' : 'bg-white/5 text-white/50'}`}>
+                                  {route.icon}
+                                </div>
+                                <span className="flex-1">{route.name}</span>
+                                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]"></span>}
+                              </div>
+                            </Link>
+                        )}
+                     </motion.div>
+                         );
+                     })}
+                  <Link to="/admissions" onClick={toggleMenu} className="btn-primary mt-4 !py-4 font-black w-full text-center">
                      {t('nav.enquire')}
                   </Link>
 
@@ -231,16 +330,35 @@ const Navbar = () => {
                       setLanguage(language === 'en' ? 'ta' : 'en');
                       toggleMenu();
                     }}
-                    className="flex items-center justify-center space-x-2 px-6 py-4 mt-4 rounded-xl bg-white/5 border border-white/10 text-white hover:border-gold hover:text-gold transition-all"
+                    className="flex items-center justify-center space-x-2 px-6 py-4 mt-2 rounded-xl bg-white/5 border border-white/10 text-white hover:border-gold hover:text-gold transition-all"
                   >
                     <Globe className="w-4 h-4" />
                     <span className="text-[10px] font-black uppercase tracking-widest">{language === 'en' ? 'தமிழ்' : 'English'}</span>
                   </button>
+               </motion.div>
+
+               {/* Drawer Footer Details */}
+               <div className="mt-auto pt-8 pb-10 flex flex-col space-y-4">
+                  <div className="flex justify-center space-x-4">
+                     <a href={`tel:${websiteData.schoolInfo.phone}`} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-gold hover:text-primary transition-all duration-300">
+                        <Phone className="w-4 h-4" />
+                     </a>
+                     <a href={`mailto:${websiteData.schoolInfo.email}`} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-gold hover:text-primary transition-all duration-300">
+                        <Mail className="w-4 h-4" />
+                     </a>
+                     <a href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-gold hover:text-primary transition-all duration-300">
+                        <Camera className="w-4 h-4" />
+                     </a>
+                     <a href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-gold hover:text-primary transition-all duration-300">
+                        <Share2 className="w-4 h-4" />
+                     </a>
+                  </div>
+                  <p className="text-center text-[9px] font-black uppercase tracking-[0.2em] text-white/30">© {new Date().getFullYear()} Shirushti Hub</p>
                </div>
-            </motion.div>
+            </div>
+          </motion.div>
           )}
         </AnimatePresence>
-      </nav>
     </header>
   );
 };

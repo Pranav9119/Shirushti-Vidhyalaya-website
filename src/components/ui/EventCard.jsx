@@ -12,7 +12,7 @@ const EventCard = ({ title, date, description, type, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.6 }}
-      className={`group relative overflow-hidden p-8 rounded-3xl transition-all duration-700 shadow-xl border-2 ${
+      className={`group relative overflow-hidden p-6 md:p-8 rounded-3xl transition-all duration-700 shadow-xl border-2 ${
         isSpecial ? 'bg-primary border-accent text-white shadow-primary/20' : 'bg-white border-accent/5 hover:border-accent hover:shadow-primary/5'
       }`}
     >

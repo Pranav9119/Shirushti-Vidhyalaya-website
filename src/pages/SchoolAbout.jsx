@@ -78,7 +78,7 @@ const SchoolAbout = () => {
             
             <div className="relative group">
                 <div className="aspect-[4/3] bg-primary rounded-3xl overflow-hidden shadow-2xl border-[8px] border-white group-hover:border-gold transition-all duration-1000 relative z-10 max-w-[500px] mx-auto">
-                   <img src="/images/campus/Shirushti_2 (2).jpeg" alt="Shirushti Vidhyalaya Main Campus Building" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2000ms]" />
+                   <img src="/images/campus/shirushti_3.jpeg" alt="Shirushti Vidhyalaya Main Campus Building" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2000ms]" />
                 </div>
             </div>
          </div>
@@ -178,17 +178,17 @@ const SchoolAbout = () => {
             </div>
 
             <div className="max-w-4xl mx-auto space-y-16">
-               {timeline.map((item, i) => (
+                {timeline.map((item, i) => (
                   <motion.div 
                      key={i}
                      initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
                      whileInView={{ opacity: 1, x: 0 }}
-                     className={`flex flex-col md:flex-row items-center gap-8 ${i % 2 === 0 ? '' : 'md:flex-row-reverse text-right'}`}
+                     className={`flex flex-col md:flex-row items-center gap-8 group ${i % 2 === 0 ? '' : 'md:flex-row-reverse text-right'}`}
                   >
                      <div className="w-24 h-24 flex items-center justify-center shrink-0">
-                        <div className="text-5xl lg:text-6xl font-display font-black text-gold/60 italic rotate-[-12deg] group-hover:text-gold transition-colors duration-700 select-none">{item.year}</div>
+                        <div className="text-5xl lg:text-6xl font-display font-black text-gold italic rotate-[-12deg] group-hover:scale-110 transition-all duration-700 select-none">{item.year}</div>
                      </div>
-                     <div className={`p-8 md:p-10 bg-white/5 border border-white/10 rounded-3xl flex-grow hover:bg-white hover:text-primary transition-all duration-700 group cursor-default shadow-xl ${i % 2 === 0 ? 'hover:rotate-1' : 'hover:rotate-[-1]'}`}>
+                     <div className={`p-8 md:p-10 bg-white/5 border border-white/10 rounded-3xl flex-grow hover:bg-white hover:text-primary transition-all duration-700 cursor-default shadow-xl ${i % 2 === 0 ? 'hover:rotate-1' : 'hover:rotate-[-1]'}`}>
                         <div className="flex flex-col">
                            <h4 className="text-lg font-display font-bold text-white group-hover:text-primary italic transition-colors mb-2 uppercase tracking-tight">{item.title}</h4>
                            <p className="text-sm text-white/80 group-hover:text-primary/60 font-medium italic transition-colors leading-relaxed">{item.desc}</p>

@@ -136,7 +136,7 @@ const StudentLife = () => {
          <div className="flex flex-col lg:flex-row items-center gap-24">
             <div className="lg:w-1/2 relative group">
                <div className="aspect-square rounded-[5rem] overflow-hidden shadow-2xl bg-white border-[20px] border-white group-hover:border-gold transition-all duration-700 relative z-10">
-                  <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80" alt="Sports Hub" className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-[2000ms]" />
+                  <img src="/images/campus/sports_1.jpeg" alt="Sports Hub" className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-[2000ms]" />
                   <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                      <Target className="w-20 h-20 text-gold animate-ping" />
                   </div>
